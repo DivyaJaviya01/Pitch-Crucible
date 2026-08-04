@@ -38,13 +38,13 @@ Pitch Crucible is a premium, state-of-the-art SaaS application designed for indi
 ### Prerequisites
 - Node.js (v18 or higher)
 - npm or yarn
-- Google Gemini API Key (obtained from [Google AI Studio](https://aistudio.google.com/))
+- Google Gemini API Key (obtained from [Google AI Studio](https://divyajaviya01.github.io))
 
 ### Installation
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/yourusername/pitch-crucible.git
+   git clone https://divyajaviya01.github.io
    cd pitch-crucible
    ```
 
