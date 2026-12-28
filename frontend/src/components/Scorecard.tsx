@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import type { ScorecardReport, ChatMessage, PersonaRole, AgentDefinition, IdeaPayload } from '../types';
 import type { CSSProperties } from 'react';
-import { Shield, TrendingUp, Cpu, Eye, AlertOctagon, ListChecks, RotateCcw, AlertTriangle, CheckCircle2, Download, Scale, MessageSquare } from 'lucide-react';
+import { Shield, TrendingUp, Cpu, Eye, AlertOctagon, ListChecks, RotateCcw, AlertTriangle, CheckCircle2, Download, Scale, MessageSquare, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { DynamicIcon } from './IconRegistry';
 
 interface ScorecardProps {
@@ -40,6 +41,7 @@ const scoreColor = (s: number) => s >= 70 ? '#10b981' : s >= 45 ? '#f59e0b' : '#
 const scoreVerdict = (s: number) => s >= 70 ? 'Strong Viability' : s >= 45 ? 'Moderate Risk' : 'High Risk';
 
 export default function Scorecard({ report, transcript, agentDefs, payload, onReset }: ScorecardProps) {
+  const [showPitchDetails, setShowPitchDetails] = useState(true);
   const mainColor = scoreColor(report.crucibleScore);
   const circumference = 2 * Math.PI * 44;
   const offset = circumference - (circumference * report.crucibleScore) / 100;
@@ -143,6 +145,55 @@ export default function Scorecard({ report, transcript, agentDefs, payload, onRe
 
       {/* Right Column: Scorecard details */}
       <div className="scorecard-shell" style={{ animation: 'none' }}>
+        {payload && (
+          <div className="card card--no-hover pitch-details-card" style={{ padding: 'var(--sp-5) var(--sp-6)' }}>
+            <div 
+              onClick={() => setShowPitchDetails(!showPitchDetails)} 
+              style={{ 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'space-between',
+                cursor: 'pointer',
+                userSelect: 'none'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)' }}>
+                <div className="score-icon-box" style={{ background: 'rgba(99, 102, 241, 0.1)', border: '1px solid rgba(99, 102, 241, 0.2)', width: '2.25rem', height: '2.25rem', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Info size={14} style={{ color: 'var(--accent-light)' }} />
+                </div>
+                <div>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--col-text-3)' }}>Pitch Idea</span>
+                  <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--col-text-1)', marginTop: '0.1rem' }}>{payload.title}</h4>
+                </div>
+              </div>
+              <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 'var(--sp-4)' }}>
+                <span className="chip chip-success" style={{ textTransform: 'capitalize', fontSize: '0.7rem' }}>{payload.category.toLowerCase().replace('_', ' ')}</span>
+                {showPitchDetails ? <ChevronUp size={16} style={{ color: 'var(--col-text-3)' }} /> : <ChevronDown size={16} style={{ color: 'var(--col-text-3)' }} />}
+              </div>
+            </div>
+
+            {showPitchDetails && (
+              <div style={{ marginTop: 'var(--sp-5)', borderTop: '1px solid var(--col-border)', paddingTop: 'var(--sp-4)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
+                <div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--col-text-3)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.25rem' }}>Description</div>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--col-text-2)', lineHeight: 1.6 }}>{payload.description}</p>
+                </div>
+                
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--sp-4)' }}>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--col-text-3)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.25rem' }}>Target Audience</div>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--col-text-2)' }}>{payload.targetAudience}</p>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--col-text-3)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.25rem' }}>Tech Stack</div>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--col-text-2)' }}>{payload.techStack}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Hero Row: Gauge + Summary */}
         <div className="card card--no-hover scorecard-hero">
           {/* Circular Gauge */}

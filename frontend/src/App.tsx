@@ -147,7 +147,7 @@ function App() {
       {/* Footer */}
       <footer className="site-footer">
         <p>Pitch Crucible — built for indie developers who ship fast and think harder.</p>
-        <p style={{ marginTop: '0.25rem' }}>Powered by Google Gemini 1.5 Flash · Free AI Studio API</p>
+          <p style={{ marginTop: '0.25rem' }}>Made with ❤️ by Divya Javiya</p>
       </footer>
     </div>
   );
